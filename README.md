@@ -38,12 +38,22 @@ The agent combines two strategic frameworks:
    pip install -r requirements.txt
    ```
 
-4. **Configure your API key:**
+4. **Configure your API key (IMPORTANTE - Seguridad):**
 
-   Your `.env` file should contain:
+   a. Copy the example file:
+   ```bash
+   cp .env.example .env
    ```
-   OPENAI_API_KEY=your_api_key_here
+
+   b. Edit `.env` and add your real API key:
+   ```bash
+   OPENAI_API_KEY=your_actual_api_key_here
    ```
+
+   **🔒 Security Notes:**
+   - NEVER commit your `.env` file to git (already protected by `.gitignore`)
+   - NEVER share your API key publicly
+   - The `.env.example` file is safe to commit (no real keys)
 
 ## Usage
 
@@ -94,7 +104,9 @@ agent = create_agent(
 
 ```
 learning_ai/
-├── .env                          # Your OpenAI API key
+├── .env                          # Your OpenAI API key (NEVER commit!)
+├── .env.example                  # Template for .env file (safe to commit)
+├── .gitignore                    # Protects sensitive files
 ├── requirements.txt              # Python dependencies
 ├── README.md                     # This file
 ├── src/
@@ -147,15 +159,35 @@ chain = (
 - **Mike Maples Jr.**: "Pattern Breakers: Why Some Start-Ups Change the Future"
 - **LangChain LCEL**: https://python.langchain.com/docs/expression_language/
 
+## Security Best Practices
+
+### ✅ What We Do for Security
+
+1. **Environment Variables**: API keys are stored in `.env` file, NOT in code
+2. **Git Protection**: `.gitignore` prevents committing sensitive files
+3. **Validation**: Code checks if API key exists before running
+4. **Example Template**: `.env.example` shows structure without real keys
+
+### ⚠️ Never Do This
+
+```python
+# ❌ BAD - Never hardcode API keys in code
+api_key = "sk-proj-abc123..."
+
+# ✅ GOOD - Always use environment variables
+api_key = os.getenv("OPENAI_API_KEY")
+```
+
 ## Troubleshooting
 
 **"ModuleNotFoundError"**
 - Activate your virtual environment: `source venv/bin/activate`
 - Install dependencies: `pip install -r requirements.txt`
 
-**"API Key not found"**
+**"OPENAI_API_KEY not found in environment variables"**
+- Make sure you created the `.env` file (copy from `.env.example`)
 - Check your `.env` file contains `OPENAI_API_KEY=your_key`
-- Make sure `.env` is in the project root directory
+- Ensure `.env` is in the project root directory (not in `src/`)
 
 **Rate limit errors**
 - Wait a few moments between requests

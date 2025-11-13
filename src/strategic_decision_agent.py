@@ -27,15 +27,29 @@ class StrategicDecisionAgent:
         Args:
             model_name: The OpenAI model to use (default: gpt-4o-mini)
             temperature: Temperature for the LLM (default: 0.7)
+
+        Raises:
+            ValueError: If OPENAI_API_KEY is not found in environment variables
         """
-        # Load environment variables
+        # Load environment variables from .env file
         load_dotenv()
+
+        # Get API key from environment variables
+        api_key = os.getenv("OPENAI_API_KEY")
+
+        # Validate that API key exists
+        if not api_key:
+            raise ValueError(
+                "OPENAI_API_KEY not found in environment variables. "
+                "Please create a .env file with your API key. "
+                "See .env.example for reference."
+            )
 
         # Initialize the LLM
         self.llm = ChatOpenAI(
             model=model_name,
             temperature=temperature,
-            openai_api_key=os.getenv("OPENAI_API_KEY")
+            openai_api_key=api_key
         )
 
         # Create the analysis prompt template
